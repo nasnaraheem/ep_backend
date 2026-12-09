@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from accounts.models import User,TrainerProfile
+from accounts.models import StudentProfile
 
 class TrainerSerializer(serializers.ModelSerializer):
 
@@ -18,5 +19,15 @@ class TrainerProfileSerializer(serializers.ModelSerializer):
         model=TrainerProfile
         fields="__all__"
         read_only_fields=["id","user","created_at","updated_at"]
+
+class StudentSerializer(TrainerSerializer):
+    def create(self, validated_data):
+        return User.objects.create_user(**validated_data,role="student")
+    
+class StudentProfileSerialier(serializers.ModelSerializer):
+    class Meta:
+        model=StudentProfile
+        fields = "__all__"
+        read_only_fields=["id","user","created_at","update_at"]
 
     

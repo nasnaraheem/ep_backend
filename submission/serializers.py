@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from submission.models import Submission
-from 
+
 
 class SubmissionSerializer(serializers.ModelSerializer):
 
@@ -8,9 +8,7 @@ class SubmissionSerializer(serializers.ModelSerializer):
 
         model=Submission
         fields="__all__"
-        read_only_fields=["id"]
+        read_only_fields=["id",'student','assessment','started_at','updated_at','submitted_at']
 
 
-    def get_answer(self,obj):
-
-        answer_object=
+   

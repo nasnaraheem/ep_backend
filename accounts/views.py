@@ -5,6 +5,10 @@ from rest_framework.views import APIView
 from rest_framework import authentication,permissions
 from accounts.models import TrainerProfile
 from rest_framework.response import Response
+from rest_framework.generics import CreateAPIView,RetrieveAPIView,UpdateAPIView,DestroyAPIView
+from accounts.models import StudentProfile
+from accounts.seralizer import StudentSerializer
+from accounts.seralizer import StudentProfileSerialier
 
 
 # Create your views here.
@@ -34,6 +38,21 @@ class TrainerProfileRetrieveUpdateView(APIView):
             return Response(serializer_instance.data)
         else:
             return Response(serializer_instance.errors)
+
+class StudentSignUpView(CreateAPIView):
+    
+    serializer_class = StudentSerializer
+    
+class StudentProfileRetrieveUpdateDeletView(RetrieveAPIView,UpdateAPIView,DestroyAPIView):
+    
+    authentication_classes = [authentication.TokenAuthentication]
+    
+    permission_classes = [permissions.IsAuthenticated]
+    
+    serializer_class = StudentProfileSerialier
+    
+    def get_object(self):
+        return StudentProfile.objects.get(user=self.request.user)
     
 
 
