@@ -14,10 +14,10 @@ class QuestionsCreateView(CreateAPIView):
     serializer_class=QuestionSerializer
 
     def perform_create(self, serializer):
-        assesment_id=self.kwargs.get("pk")
-        assesment_object=get_object_or_404(Assessment,id=assesment_id)
+        assessment_id=self.kwargs.get("pk")
+        assessment_object=get_object_or_404(Assessment,id=assessment_id)
 
-        return serializer.save(assesment=assesment_object)
+        return serializer.save(assessment=assessment_object)
 
 class QuestionRetrieveUpdateDeleteView(RetrieveAPIView,UpdateAPIView,DestroyAPIView):
 

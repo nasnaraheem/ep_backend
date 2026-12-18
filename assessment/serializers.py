@@ -1,8 +1,15 @@
 from rest_framework import serializers
 from assessment.models import Assessment
 from questions.models import Questions
+from questions.serializers import QuestionSerializer
+from datetime import datetime
 
 class AssesmentSerializer(serializers.ModelSerializer):
+
+    question_count = serializers.SerializerMethodField(read_only=True)
+    
+    questions = serializers.SerializerMethodField(read_only=True)
+    
 
     class Meta:
 
@@ -11,4 +18,18 @@ class AssesmentSerializer(serializers.ModelSerializer):
         read_only_fields=["id","trainer","created_at","updated_at"]
 
     def get_question_count(self,obj):
-        return Questions.objects.filter(assesment=obj).count()
+        return Questions.objects.filter(assessment=obj).count()
+
+
+    def get_questions(self,obj):
+        qs = Questions.objects.filter(assessment = obj)
+        serializer_instance = QuestionSerializer(qs,many=True)
+        return serializer_instance.data
+        
+    def validate(self,validated_data):
+        exam_date = validated_data.get("exam_date")
+        if exam_date < datetime.today().date():
+            raise serializers.ValidationError("invalid date")
+        
+        
+        return validated_data

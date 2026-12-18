@@ -8,7 +8,7 @@ class Questions(models.Model):
 
     title=models.CharField(max_length=200)
     description=models.CharField(max_length=200)
-    assesment=models.ForeignKey(Assessment,on_delete=models.CASCADE)
+    assessment=models.ForeignKey(Assessment,on_delete=models.CASCADE)
     slug = models.SlugField(
         max_length=220,
         unique=True,
@@ -20,7 +20,7 @@ class Questions(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     def save(self, *args, **kwargs):
-        question_instance = Questions.objects.filter(assesment=self.assesment).last()
+        question_instance = Questions.objects.filter(assessment=self.assessment).last()
 
         if question_instance:
 
@@ -38,6 +38,6 @@ class Questions(models.Model):
 
     class Meta:
         ordering = ["order"]
-        unique_together = ["assesment", "order"]
+        unique_together = ["assessment", "order"]
 
     

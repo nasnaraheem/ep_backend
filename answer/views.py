@@ -47,7 +47,7 @@ class AnswerCreateView(CreateAPIView):
         question_obj = get_object_or_404(
             Questions,
             id=question_id,
-            assesment_id=submission_obj.assessment_id
+            assessment_id=submission_obj.assessment_id
         )
 
         serializer.save(

@@ -7,4 +7,4 @@ class QuestionSerializer(serializers.ModelSerializer):
 
         model=Questions
         fields="__all__"
-        read_only_fields=["id","assesment","order","slug","created_at","updated_at"]
+        read_only_fields=["id","assessment","order","slug","created_at","updated_at"]
